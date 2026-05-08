@@ -1,0 +1,36 @@
+{
+  "name": "wp-block-editor-labs",
+  "version": "0.1.0",
+  "description": "Small, focused experiments for the WordPress block editor.",
+  "contributors": [
+    {
+      "name": "Sérgio Santos",
+      "url": "https://s3rgiosan.dev"
+    }
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/s3rgiosan/wp-block-editor-labs"
+  },
+  "license": "GPL-3.0-or-later",
+  "main": "build/index.js",
+  "scripts": {
+    "build": "wp-scripts build --blocks-manifest",
+    "format": "wp-scripts format",
+    "lint:css": "wp-scripts lint-style",
+    "lint:js": "wp-scripts lint-js",
+    "packages-update": "wp-scripts packages-update",
+    "plugin-zip": "wp-scripts plugin-zip",
+    "start": "wp-scripts start --blocks-manifest"
+  },
+  "devDependencies": {
+    "@wordpress/scripts": "^30.21.0"
+  },
+  "files": [
+    "build/**",
+    "vendor/**",
+    "wp-block-editor-labs.php",
+    "license.*",
+    "readme.*"
+  ]
+}

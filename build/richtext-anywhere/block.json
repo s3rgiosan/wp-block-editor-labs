@@ -1,0 +1,25 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "block-editor-labs/richtext-anywhere",
+  "title": "RichText Anywhere",
+  "category": "widgets",
+  "icon": "edit",
+  "description": "",
+  "textdomain": "wp-block-editor-labs",
+  "attributes": {
+    "sidebarNote": {
+      "type": "string",
+      "default": ""
+    },
+    "modalNote": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "supports": {
+    "html": false
+  },
+  "editorScript": "file:./index.js",
+  "editorStyle": "file:./index.css"
+}
