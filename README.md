@@ -32,21 +32,6 @@ Two `RichText` fields rendered outside a block's edit context: one inside `Inspe
 - WordPress 6.7 or later
 - PHP 8.0 or later
 
-## Installation
-
-### Manual Installation
-
-1. Download the latest release ZIP from the [Releases page](https://github.com/s3rgiosan/wp-block-editor-labs/releases/latest).
-2. Go to Plugins > Add New > Upload Plugin in your WordPress admin area.
-3. Upload the ZIP file and click Install Now.
-4. Activate the plugin.
-
-### Install with Composer
-
-```bash
-composer require s3rgiosan/wp-block-editor-labs
-```
-
 ## Development
 
 ```bash
