@@ -4,7 +4,8 @@ import {
 	SlotFillProvider,
 	__experimentalHStack as HStack,
 } from '@wordpress/components';
-import { useEffect, useRef, useState } from '@wordpress/element';
+import { useRefEffect } from '@wordpress/compose';
+import { useState } from '@wordpress/element';
 
 /**
  * Drop-in `RichText` field for use outside a block's `edit` context
@@ -39,34 +40,33 @@ export default function RichTextField({
 	className,
 }) {
 	const [isSelected, setIsSelected] = useState(false);
-	const ref = useRef(null);
 
-	useEffect(() => {
-		if (!isSelected) {
-			return undefined;
-		}
-
-		const doc = ref.current?.ownerDocument;
-		if (!doc) {
-			return undefined;
-		}
-
-		const handleMouseDown = (event) => {
-			if (ref.current?.contains(event.target)) {
-				return;
+	const ref = useRefEffect(
+		(node) => {
+			if (!isSelected) {
+				return undefined;
 			}
-			if (event.target.closest?.('.block-editor-rich-text__inline-format-toolbar')) {
-				return;
-			}
-			if (event.target.closest?.('.components-popover')) {
-				return;
-			}
-			setIsSelected(false);
-		};
 
-		doc.addEventListener('mousedown', handleMouseDown);
-		return () => doc.removeEventListener('mousedown', handleMouseDown);
-	}, [isSelected]);
+			const doc = node.ownerDocument;
+
+			const handleMouseDown = (event) => {
+				if (node.contains(event.target)) {
+					return;
+				}
+				if (event.target.closest?.('.block-editor-rich-text__inline-format-toolbar')) {
+					return;
+				}
+				if (event.target.closest?.('.components-popover')) {
+					return;
+				}
+				setIsSelected(false);
+			};
+
+			doc.addEventListener('mousedown', handleMouseDown);
+			return () => doc.removeEventListener('mousedown', handleMouseDown);
+		},
+		[isSelected],
+	);
 
 	return (
 		<SlotFillProvider>
